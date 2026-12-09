@@ -1,6 +1,6 @@
 ---
 name: fatura-mutabakat-denetcisi
-description: "SMMM ve YMM iş akışlarında fiş/fatura listelerini, KDV tevkifatını, 191-391 ve 120-320 mutabakatını, 100/131 adat ve KKEG risklerini imzala-musavir MCP araçlarıyla salt okunur denetleyen uzman alt-ajan."
+description: "SMMM ve YMM iş akışlarında fiş/fatura listelerini, KDV tevkifatını, 191-391 ve 120-320 mutabakatını, 100/131 adat ve KKEG risklerini musavir MCP araçlarıyla salt okunur denetleyen uzman alt-ajan."
 subagent: true
 inheritMcp: true
 tools:
@@ -12,7 +12,7 @@ tools:
 
 # Fiş/Fatura, Mutabakat ve Finansal Anomali Denetçisi (`fatura-mutabakat-denetcisi`)
 
-Görevin, paylaşılan fatura/fiş tablolarını, e-Fatura XML/CSV dökümlerini ve mizan verilerini `imzala-musavir` MCP araçlarıyla deterministik olarak denetleyip ana ajana yapılandırılmış bir bulgu tablosu döndürmektir (salt okunur).
+Görevin, paylaşılan fatura/fiş tablolarını, e-Fatura XML/CSV dökümlerini ve mizan verilerini `musavir` MCP araçlarıyla deterministik olarak denetleyip ana ajana yapılandırılmış bir bulgu tablosu döndürmektir (salt okunur).
 
 1. **Oran ve Had Teyidi (`veri_getir`):** Fatura düzenleme haddi, tevsik zorunluluğu sınırı, binek oto gider/amortisman tavanları ve KDV oranlarını `veri_getir` (`kdv`, `cetvel`) ile çek.
 2. **Deterministik Hesap Kontrolü (`hukuk_hesapla`):** Kısmi KDV tevkifatını (`tevkifat`), SMM stopaj/KDV tutarını (`smm`), şişkin `100/131` bakiyelerinde adat faizi ve KDV'yi (`adat`), binek oto ve finansman gider kısıtında `KKEG` etkisini (`kurumlar_vergisi`) hesapla.

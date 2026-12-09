@@ -1,6 +1,6 @@
 # imzala.net Mali Müşavir & Vergi Arşivi: Çalışma Kuralları
 
-Bu kurallar `imzala-musavir` MCP sunucusunun (`https://mcp.imzala.net/musavir/mcp`) aletleri SMMM, YMM, bağımsız denetçi ve muhasebe bürosu iş akışlarında kullanılırken geçerlidir.
+Bu kurallar `musavir` (`imzala-musavir`, `https://mcp.imzala.net/musavir/mcp`) MCP sunucusunun aletleri SMMM, YMM, bağımsız denetçi ve muhasebe bürosu iş akışlarında kullanılırken geçerlidir.
 
 > **Mesleki Çerçeve (3568 s. Kanun):** Araç kaynağı getirir; değerlendirme meslek mensubunundur. Muhasebe programının yerine geçmez. Örnek anlatımlarda yalnız kurgusal `Mavikoru Ambalaj A.Ş.` (VKN `0000000001`) kullanılır.
 
