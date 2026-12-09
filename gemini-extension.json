@@ -1,9 +1,9 @@
 {
   "name": "imzala-musavir",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GÜNLÜK GÜNCELLENİR, HEP TAZE. SMMM, YMM ve muhasebe büroları için 18.437 GİB özelgesi, Danıştay vergi içtihadı, vergi mevzuatı, fiş/fatura okuma kontrolü, 191-391 KDV ve 120-320 cari mutabakat, mizan finansal anomali tespiti ve nakit akışı aracı. Araç kaynağı getirir; değerlendirme meslek mensubunundur. Muhasebe programının yerine geçmez.",
   "mcpServers": {
-    "imzala-musavir": {
+    "musavir": {
       "httpUrl": "https://mcp.imzala.net/musavir/mcp"
     }
   },
