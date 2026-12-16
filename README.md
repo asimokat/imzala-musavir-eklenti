@@ -22,12 +22,13 @@ Bu depo, **SMMM, YMM, bağımsız denetçiler ve muhasebe büroları** için `ht
 
 | Araç | Kurulum |
 |---|---|
-| Google Antigravity | `agy plugin install https://github.com/asimokat/imzala-musavir-eklenti` |
-| Codex | `codex plugin marketplace add asimokat/imzala-musavir-eklenti` |
-| Gemini CLI | `gemini extensions install https://github.com/asimokat/imzala-musavir-eklenti` |
-| GitHub Copilot CLI | `copilot plugin install asimokat/imzala-musavir-eklenti` |
-| Kiro | Powers → Add Custom Power → `https://github.com/asimokat/imzala-musavir-eklenti` |
-| Cursor, VS Code, Windsurf, Cline | Streamable HTTP MCP sunucusu olarak `https://mcp.imzala.net/musavir/mcp` ekleyin. |
+| **Google Antigravity** | `agy plugin install https://github.com/asimokat/imzala-musavir-eklenti` |
+| **Cursor** | Cursor Marketplace üzerinden ya da depoyu `~/.cursor/plugins/local/imzala-musavir` klasörüne klonlayın (`.cursor-plugin/plugin.json`, `.mcp.json`, `rules/imzala-musavir.mdc` ve 3 `skills/` otomatik yüklenir). |
+| **OpenAI Codex** | `codex plugin marketplace add asimokat/imzala-musavir-eklenti` |
+| **Gemini CLI / Qwen Code** | `gemini extensions install https://github.com/asimokat/imzala-musavir-eklenti` · `qwen extensions install asimokat/imzala-musavir-eklenti` |
+| **GitHub Copilot CLI & VS Code** | `copilot plugin install asimokat/imzala-musavir-eklenti` · `.vscode/mcp.json`: `"imzala-musavir": { "type": "http", "url": "https://mcp.imzala.net/musavir/mcp" }` |
+| **Kiro** | Powers → Add Custom Power → `https://github.com/asimokat/imzala-musavir-eklenti` |
+| **Windsurf, Cline ve diğerleri** | Streamable HTTP MCP sunucusu olarak `https://mcp.imzala.net/musavir/mcp` ekleyin (`llms-install.md`). |
 
 ## Güvenlik ve Gizlilik
 
