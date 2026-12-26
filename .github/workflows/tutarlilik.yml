@@ -1,0 +1,39 @@
+name: Tutarlilik Denetimi
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Bağımlılık
+        run: python3 -m pip install --user --break-system-packages pyyaml==6.0.2
+
+      - name: Depo tutarlılığı
+        run: python3 .github/scripts/tutarlilik_denetle.py
+
+      - name: Kabuk betiği sözdizimi
+        run: bash -n deepseek-harness/kur.sh
+
+      - name: PowerShell betiği sözdizimi
+        shell: pwsh
+        run: |
+          $hatalar = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD/deepseek-harness/kur.ps1", [ref]$null, [ref]$hatalar)
+          if ($hatalar) { $hatalar | ForEach-Object { Write-Host $_ }; exit 1 }
+
+      # Sunucu kapalıyken ya da yeni alet eklendiğinde yalnız uyarır.
+      - name: Canlı sunucuyla karşılaştırma
+        continue-on-error: true
+        run: python3 .github/scripts/tutarlilik_denetle.py --canli

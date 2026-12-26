@@ -1,0 +1,92 @@
+﻿# imzala Mali Müşavir & Vergi hattını DeepSeek Harness'a ekler.
+#   1) Profilin cordis.patch.yml dosyasına imzala-musavir MCP girdisini ekler; önce yedek alır.
+#   2) Paketteki becerileri ~/.dsh/skills altına imzala-musavir- önekiyle kopyalar.
+#   3) Kısa çalışma kurallarını ~/.dsh/AGENTS.md içine işaretli bir bölüm olarak yazar.
+#   4) IMZALA_ANAHTAR tanımlı değilse anahtarı gizli olarak sorar; boş geçilebilir.
+#      -AnahtarYenile: tanımlı olsa da yeni anahtarı sorar (anahtar değiştirildiğinde).
+# Yeniden çalıştırmak güvenlidir: yama ikinci kez eklenmez, kurallar bölümü yenilenir.
+# imzala hukuk eklentisiyle yan yana durur; onun mcp-imzala girdisine, becerilerine ve kurallarına dokunmaz.
+# Kullanım: powershell -ExecutionPolicy Bypass -File kur.ps1 [-Profil desktop] [-AnahtarSorma | -AnahtarYenile]
+param([string]$Profil = 'desktop', [switch]$AnahtarSorma, [switch]$AnahtarYenile)
+$ErrorActionPreference = 'Stop'
+$utf8 = New-Object System.Text.UTF8Encoding $false
+$burasi = Split-Path -Parent $MyInvocation.MyCommand.Path
+$depo = Split-Path -Parent $burasi
+$dsh = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $HOME '.dsh' }
+$damga = Get-Date -Format 'yyyyMMdd-HHmmss'
+
+function Oku([string]$yol) { [IO.File]::ReadAllText($yol, $utf8) }
+function Yaz([string]$yol, [string]$metin) { [IO.File]::WriteAllText($yol, $metin, $utf8) }
+
+# 1) MCP yaması
+$yama = Join-Path $dsh "profiles\$Profil\cordis.patch.yml"
+if (-not (Test-Path $yama)) { throw "Bulunamadı: $yama. DeepSeek Harness'ı bir kez açıp kapatın, sonra yeniden deneyin." }
+$metin = Oku $yama
+$sat = if ($metin.Contains("`r`n")) { "`r`n" } else { "`n" }
+$lf = $metin -replace "`r`n", "`n"
+# Önceki imzala-musavir girdisini (başındaki imzala-musavir yorumlarıyla) çıkar, güncelini ekle.
+$eski = '(?m)^(?:#[^\n]*imzala-musavir[^\n]*\n)*- (?:insert:\n[ \t]+- )?id: mcp-imzala-musavir[ \t]*\n(?:[ \t]+[^\n]*(?:\n|$))*'
+$govde = ([regex]::Replace($lf, $eski, '')).TrimEnd("`n")
+$parca = (Oku (Join-Path $burasi 'cordis.patch.yml')) -replace "`r`n", "`n"
+$yeni = $(if ($govde.Length) { $govde + "`n" } else { '' }) + $parca
+if (-not $yeni.EndsWith("`n")) { $yeni += "`n" }
+if ($yeni -eq $lf) {
+  Write-Host 'MCP yaması zaten güncel; dokunulmadı.'
+} else {
+  Copy-Item $yama "$yama.yedek-$damga"
+  Yaz $yama ($yeni -replace "`n", $sat)
+  Write-Host "MCP yaması yazıldı. Yedek: $yama.yedek-$damga"
+}
+
+# 2) Beceriler. Önek, hukuk eklentisindeki aynı adlı becerinin (get-started) üzerine yazmayı önler.
+$skillKok = Join-Path $dsh 'skills'
+New-Item -ItemType Directory -Force -Path $skillKok | Out-Null
+$skillKaynak = Join-Path $depo 'skills'
+foreach ($dizin in Get-ChildItem -Path $skillKaynak -Directory) {
+  $s = 'imzala-musavir-' + $dizin.Name
+  $hedef = Join-Path $skillKok $s
+  if (Test-Path $hedef) { Remove-Item $hedef -Recurse -Force }
+  Copy-Item $dizin.FullName $hedef -Recurse
+  $md = Join-Path $hedef 'SKILL.md'
+  Yaz $md ([regex]::new('(?m)^name:[^\r\n]*').Replace((Oku $md), "name: $s", 1))
+}
+Write-Host "Beceriler kopyalandı ($((Get-ChildItem -Path $skillKaynak -Directory).Count) adet): $skillKok"
+
+# 3) Çalışma kuralları (işaretler arasındaki bölüm her çalıştırmada yenilenir)
+$agents = Join-Path $dsh 'AGENTS.md'
+$bas = '<!-- imzala-musavir:baslangic -->'
+$son = '<!-- imzala-musavir:bitis -->'
+$bolum = "$bas`n" + ((Oku (Join-Path $burasi 'AGENTS.md')) -replace "`r`n", "`n").TrimEnd() + "`n$son`n"
+if (Test-Path $agents) {
+  $eski = Oku $agents
+  Copy-Item $agents "$agents.yedek-$damga"
+  $i = $eski.IndexOf($bas)
+  $j = $eski.IndexOf($son)
+  if ($i -ge 0 -and $j -gt $i) {
+    $kalan = $eski.Substring($j + $son.Length).TrimStart("`r", "`n")
+    $yeni = $eski.Substring(0, $i) + $bolum + $kalan
+  } else {
+    $yeni = $eski.TrimEnd() + "`n`n" + $bolum
+  }
+  Yaz $agents $yeni
+} else {
+  Yaz $agents $bolum
+}
+Write-Host "Çalışma kuralları yazıldı: $agents"
+
+# 4) Anahtar
+if ([Environment]::GetEnvironmentVariable('IMZALA_ANAHTAR', 'User') -and -not $AnahtarYenile) {
+  Write-Host 'IMZALA_ANAHTAR tanımlı. Anahtarı değiştirdiyseniz betiği -AnahtarYenile ile çalıştırın.'
+} elseif ($AnahtarSorma) {
+  Write-Host 'IMZALA_ANAHTAR tanımlı değil. Anahtarı https://mcp.imzala.net/anahtar adresinden alıp kullanıcı ortam değişkeni olarak tanımlayın.'
+} else {
+  $gizli = Read-Host 'imzala anahtarınızı yapıştırın (imz_ ile başlar; boş geçebilirsiniz)' -AsSecureString
+  $a = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($gizli))
+  if ($a) {
+    [Environment]::SetEnvironmentVariable('IMZALA_ANAHTAR', $a.Trim(), 'User')
+    Write-Host 'IMZALA_ANAHTAR kaydedildi.'
+  } else {
+    Write-Host 'Anahtar girilmedi; sonra tanımlayabilirsiniz.'
+  }
+}
+Write-Host "Bitti. DeepSeek Harness'ı tamamen kapatıp yeniden açın; aletler mcp__imzala-musavir__ önekiyle görünür."

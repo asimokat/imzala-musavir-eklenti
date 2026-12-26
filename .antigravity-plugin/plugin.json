@@ -2,12 +2,12 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "imzala-musavir",
   "displayName": "imzala: Mali Müşavir & Vergi",
-  "version": "1.1.0",
-  "description": "Turkish CPA, accounting, tax & audit engine (Türk mali müşavir, SMMM, YMM, muhasebe, vergi, GİB özelge, fiş fatura okuma, KDV ve cari mutabakat, denetim, finansal anomali, hata tespiti ve nakit akışı tahmini aracı): 18.4K GİB rulings, 11.7M Danıştay & board decisions, 26 MCP tools, VUK 370 izaha davet, adat, KKEG, bordro & UDF.",
+  "version": "1.2.0",
+  "description": "Turkish CPA & tax engine: 18K GİB rulings, Danıştay tax case law, VAT withholding, payroll, deadlines, invoice reconciliation & cash-flow forecasts.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
     "Yüklediğim fatura ve mizanda KDV tevkifatını, 191-391 mutabakatını ve finansal anomalileri denetle.",
-    "Mavikoru Ambalaj A.Ş. 131 ortaklar hesabı için 2026 adat faizini, KDV oranını ve GİB özelgelerini getir.",
+    "Mavikoru Ambalaj A.Ş. 131 ortaklar hesabı için cari yıl adat faizini, KDV oranını ve GİB özelgelerini getir.",
     "Önümüzdeki iki ay için resmî GİB vergi takvimine ve bordro yüküne göre nakit akışı tahmini çıkar."
   ],
   "author": {

@@ -1,9 +1,9 @@
-# Smithery / Arcade Remote Streamable HTTP MCP Manifest — imzala: Mali Müşavir & Vergi
+# Smithery / Arcade Remote Streamable HTTP MCP Manifest: imzala: Mali Müşavir & Vergi
 runtime: remote
 name: net.imzala/musavir
 displayName: imzala.net Mali Müşavir & Vergi (Turkish CPA, Tax, Invoice & Audit)
 description: >-
-  Daily-updated Turkish CPA, tax, accounting & audit engine: 18,437 GIB tax rulings,
+  Daily-updated Turkish CPA, tax, accounting & audit engine: 18,000+ GIB tax rulings,
   Danistay tax decisions, Turkish tax statutes (VUK, KDVK, GVK, KVK, 6183), receipt/invoice
   & VAT withholding verification, 191-391 reconciliation, financial anomaly detection & cash-flow tools.
 homepage: https://musavir.imzala.net/yapay-zeka
