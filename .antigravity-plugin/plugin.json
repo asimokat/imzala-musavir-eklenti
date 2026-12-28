@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "imzala-musavir",
   "displayName": "imzala: Mali Müşavir & Vergi",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Turkish CPA & tax engine: 18K GİB rulings, Danıştay tax case law, VAT withholding, payroll, deadlines, invoice reconciliation & cash-flow forecasts.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [

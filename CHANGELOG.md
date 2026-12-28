@@ -1,5 +1,11 @@
 # Sürüm notları
 
+## 1.2.1
+
+### Düzeltilen
+
+- `mcp.json`: Agent Plugins v1 şemasında izin verilmeyen `extensions` alanı `mcpServers.imzala-musavir` içinden kaldırıldı; yalnız `type` ve `url` bırakıldı. OAuth keşfi sunucunun `401` / protected-resource üstverisi üzerinden standart olarak yürür.
+
 ## 1.2.0
 
 ### Yeni
