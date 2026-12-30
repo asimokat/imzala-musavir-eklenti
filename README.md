@@ -19,7 +19,7 @@ Bu depo, **SMMM, YMM, bağımsız denetçiler ve muhasebe büroları** için `ht
 | `skills/` (**7 beceri**) | Aşağıdaki tablodaki iş akışları ve `ozelge-denetim-izaha-davet/scripts/md2udf.py` çevrimdışı UDF dönüştürücüsü |
 | `agents/` (**2 alt ajan**) | `fatura-mutabakat-denetcisi` ve `ozelge-vergi-arastirmacisi` (salt okunur) |
 | `rules/AGENTS.md`, `rules/imzala-musavir.mdc` | Okumadan atıf yapmama, ezber rakam yazmama, belge güvenliği ve kaynak gösterme kuralları |
-| `plugin.json`, `mcp.json`, `gemini-extension.json`, `mcp_config.json`, `smithery.yaml` | Agent Plugins, Copilot CLI, Kiro, Gemini CLI, Qwen Code, Antigravity ve Smithery tanımları (27 alet) |
+| `plugin.json`, `mcp.json`, `gemini-extension.json`, `mcp_config.json`, `smithery.yaml` | Agent Plugins, Copilot CLI, Kiro, Gemini CLI, Qwen Code, Antigravity ve Smithery tanımları (28 alet) |
 | `.cursor-plugin/`, `.codex-plugin/`, `.antigravity-plugin/`, `dev.kiro/` | Programlara özgü tanımlar ve Kiro yönergesi |
 | `deepseek-harness/` | DeepSeek Harness için `kur.ps1` ve `kur.sh` kurulum betikleri |
 
@@ -77,7 +77,7 @@ This plugin connects AI assistants to the **imzala.net** line for Turkish accoun
 
 ### Tools
 
-The server exposes 27 tools. All but one are read-only (`readOnlyHint: true`). `arastirma_baslat` starts a deep-research job and uses the account's quota; no tool changes or deletes archive records. Tool descriptions and parameters are in Turkish.
+The server exposes 28 tools. All but one are read-only (`readOnlyHint: true`). `arastirma_baslat` starts a deep-research job and uses the account's quota; no tool changes or deletes archive records. Tool descriptions and parameters are in Turkish.
 
 | Tool | What it does for a tax practice |
 |---|---|
@@ -107,6 +107,7 @@ The server exposes 27 tools. All but one are read-only (`readOnlyHint: true`). `
 | `aym_ara` | Constitutional Court decisions |
 | `aihm_ara` | European Court of Human Rights decisions |
 | `turkpatent_bulten_ara` | Turkish patent and trademark bulletins |
+| `turkpatent_bulten_tarama` | Portfolio collision watch against official trademark, geographical indication, and design bulletins |
 | `mal_hizmet_turkcesi` | Turkish wording of goods and services for trademark lists |
 
 ### Install and check

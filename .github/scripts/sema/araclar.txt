@@ -5,6 +5,7 @@ doktrin_ara
 veri_getir
 resmi_gazete_ara
 turkpatent_bulten_ara
+turkpatent_bulten_tarama
 mal_hizmet_turkcesi
 madde_haritasi
 benzer_kararlar

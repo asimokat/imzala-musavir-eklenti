@@ -1,5 +1,11 @@
 # Sürüm notları
 
+## 1.2.2
+
+### Yeni
+
+- Sunucu alet listesi 28 alete eşitlendi: `turkpatent_bulten_tarama` (şirket marka portföyü ile TÜRKPATENT bülten taraması) `sema/araclar.txt`, kurallar ve `README.md` tablosuna eklendi.
+
 ## 1.2.1
 
 ### Düzeltilen

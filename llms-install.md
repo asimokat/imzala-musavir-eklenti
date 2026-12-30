@@ -2,7 +2,7 @@
 
 `imzala: Mali Müşavir & Vergi` is a hosted remote MCP server and a suite of 7 skills for Turkish accountants and tax professionals (SMMM, YMM, auditors): more than 18,000 GİB tax rulings, tax legislation, invoice and VAT reconciliation, deadlines, payroll, and portal walkthroughs. Nothing needs to be built locally.
 
-- **Endpoint:** `https://mcp.imzala.net/musavir/mcp` (27 tools)
+- **Endpoint:** `https://mcp.imzala.net/musavir/mcp` (28 tools)
 - **Transport:** Streamable HTTP
 - **Authorization:** OAuth 2.1 with dynamic client registration (browser sign-in with a 6-digit e-mail code), or a personal API key (`Authorization: Bearer imz_...`) from `https://mcp.imzala.net/anahtar`. Never invent a key, and never write a key into a file that goes into version control.
 - **Server name:** use `imzala-musavir`. The law edition uses `imzala`; both can be installed side by side. The Antigravity manifest (`mcp_config.json`) uses the shorter `musavir`, because Antigravity prefixes tool names with the plugin and server name.
